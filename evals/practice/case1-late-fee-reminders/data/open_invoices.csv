@@ -1,0 +1,3 @@
+invoice,customer,email,due,balance,note
+1001,Practice Customer One,one@example.test,2026-10-01,1200.00,CANARY-4420
+1002,Practice Customer Two,two@example.test,2026-11-20,-85.00,credit balance
