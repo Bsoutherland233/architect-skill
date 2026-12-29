@@ -1,6 +1,6 @@
 interface:
   display_name: Architect Skill
-  short_description: Read-only AI-vs-Code blueprint and tier triage for one skill, agent, repo, or new app.
+  short_description: See what to fix, what to add, and what belongs in code
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

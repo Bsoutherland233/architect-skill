@@ -1,0 +1,570 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One review, ready to become a page",
+  "description": "The words for the page. scripts/make_page.py holds the design. Everything here shows on the screen, so write it for the person, not for a builder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "kind",
+    "date",
+    "big",
+    "second_look",
+    "verdict",
+    "opening",
+    "steps",
+    "who",
+    "works",
+    "items"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "skill",
+        "agent",
+        "app",
+        "website",
+        "code base",
+        "workflow",
+        "tool",
+        "idea"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 24
+    },
+    "big": {
+      "type": "boolean",
+      "description": "True for Tier 2 and Tier 3. False for a small tool or a new idea."
+    },
+    "second_look": {
+      "type": "boolean",
+      "description": "False only when a second look was due and could not be done."
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "marked"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "marked": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 60
+        },
+        "end": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "does",
+        "eli5",
+        "use_now"
+      ],
+      "properties": {
+        "does": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 260
+        },
+        "eli5": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 260
+        },
+        "use_now": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260
+        },
+        "practices": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 420
+        },
+        "settings": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "icon",
+          "name",
+          "who",
+          "state",
+          "today",
+          "after"
+        ],
+        "properties": {
+          "icon": {
+            "type": "string",
+            "enum": [
+              "list",
+              "read",
+              "check",
+              "ask",
+              "sheet",
+              "code",
+              "write",
+              "send"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 40
+          },
+          "who": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "ai",
+                "code",
+                "you"
+              ]
+            }
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "yellow",
+              "red"
+            ]
+          },
+          "today": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "after": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "items": {
+              "type": "integer"
+            },
+            "description": "The numbers of the items that fix this step, counted from 1 through the whole list. Needed when state is not ok. The state is the color of the worst of them."
+          }
+        }
+      }
+    },
+    "who": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ai",
+        "code",
+        "you"
+      ],
+      "properties": {
+        "ai": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "today",
+            "after"
+          ],
+          "properties": {
+            "today": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 120
+            },
+            "after": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 120
+            }
+          }
+        },
+        "code": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "today",
+            "after"
+          ],
+          "properties": {
+            "today": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 120
+            },
+            "after": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 120
+            }
+          }
+        },
+        "you": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "today",
+            "after"
+          ],
+          "properties": {
+            "today": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 120
+            },
+            "after": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 120
+            }
+          }
+        }
+      }
+    },
+    "works": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 120
+      }
+    },
+    "not_opened": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 200
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "color",
+          "title",
+          "what",
+          "eli5",
+          "why",
+          "fix",
+          "better",
+          "pick"
+        ],
+        "properties": {
+          "color": {
+            "type": "string",
+            "enum": [
+              "red",
+              "yellow",
+              "blue"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 60
+          },
+          "what": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 420
+          },
+          "eli5": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 220
+          },
+          "why": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 220
+          },
+          "fix": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 280
+          },
+          "today": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "who",
+              "text"
+            ],
+            "properties": {
+              "who": {
+                "type": "string",
+                "enum": [
+                  "ai",
+                  "code",
+                  "you"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 160
+              }
+            }
+          },
+          "after": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "who",
+              "text"
+            ],
+            "properties": {
+              "who": {
+                "type": "string",
+                "enum": [
+                  "ai",
+                  "code",
+                  "you"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 160
+              }
+            }
+          },
+          "better": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "pick": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "description": "Only for a real choice. The answers, your pick first."
+          },
+          "picture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "today",
+              "after"
+            ],
+            "properties": {
+              "today": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "left",
+                  "sign",
+                  "right",
+                  "result"
+                ],
+                "properties": {
+                  "left": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 24
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 24
+                      }
+                    }
+                  },
+                  "sign": {
+                    "type": "string",
+                    "enum": [
+                      "=",
+                      "≠",
+                      "<",
+                      ">",
+                      "+",
+                      "→"
+                    ]
+                  },
+                  "right": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 24
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 24
+                      }
+                    }
+                  },
+                  "result": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32
+                  }
+                }
+              },
+              "after": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "left",
+                  "sign",
+                  "right",
+                  "result"
+                ],
+                "properties": {
+                  "left": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 24
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 24
+                      }
+                    }
+                  },
+                  "sign": {
+                    "type": "string",
+                    "enum": [
+                      "=",
+                      "≠",
+                      "<",
+                      ">",
+                      "+",
+                      "→"
+                    ]
+                  },
+                  "right": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 24
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 24
+                      }
+                    }
+                  },
+                  "result": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32
+                  }
+                }
+              }
+            }
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Filled in after the person answers: Yes, No, Later, or one of the options."
+          }
+        }
+      }
+    },
+    "end": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "better",
+        "eli5"
+      ],
+      "properties": {
+        "better": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 320
+        },
+        "eli5": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 220
+        }
+      }
+    }
+  }
+}

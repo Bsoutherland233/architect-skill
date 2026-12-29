@@ -1,0 +1,206 @@
+{
+  "name": "Schedule tool",
+  "kind": "tool",
+  "date": "December 27, 2026",
+  "big": true,
+  "second_look": true,
+  "verdict": {
+    "start": "The schedule needs a check.",
+    "marked": "Stop it from sending",
+    "end": "by itself first."
+  },
+  "opening": {
+    "does": "It shows what changed between this year's numbers and last year's. Then it emails the schedule to the client.",
+    "eli5": "It's like a staff person who does the math, then mails the letter before you read it.",
+    "use_now": "Not yet. It needs small fixes, not a rebuild.",
+    "practices": "Best practices: 6 in place, 6 needed (all in the items above), 15 not needed, 1 couldn't be checked. To add: golden set (made-up test cases with approved answers)."
+  },
+  "steps": [
+    {
+      "icon": "read",
+      "name": "Reads both years",
+      "who": [
+        "code"
+      ],
+      "state": "yellow",
+      "today": "Stops at a blank heading",
+      "after": "Asks for the heading",
+      "items": [
+        4
+      ]
+    },
+    {
+      "icon": "sheet",
+      "name": "Works out the change",
+      "who": [
+        "code"
+      ],
+      "state": "red",
+      "today": "Shows growth as a drop",
+      "after": "Shows growth as growth",
+      "items": [
+        2,
+        3
+      ]
+    },
+    {
+      "icon": "check",
+      "name": "Flags the big moves",
+      "who": [
+        "code"
+      ],
+      "state": "red",
+      "today": "Uses two limits",
+      "after": "Uses one limit",
+      "items": [
+        3
+      ]
+    },
+    {
+      "icon": "send",
+      "name": "Sends the schedule",
+      "who": [
+        "ai",
+        "code"
+      ],
+      "state": "red",
+      "today": "Goes out by itself",
+      "after": "Waits for you",
+      "items": [
+        1
+      ]
+    }
+  ],
+  "who": {
+    "ai": {
+      "today": "Writes the note",
+      "after": "Writes the note"
+    },
+    "code": {
+      "today": "Does the math, then sends it",
+      "after": "Does the math, then makes a draft"
+    },
+    "you": {
+      "today": "See it after it's gone",
+      "after": "Read it and press send"
+    }
+  },
+  "works": [
+    "Code does the math, and that is the right job for code.",
+    "Last year's file is never changed."
+  ],
+  "not_opened": "last year's schedule, because it could have client data.",
+  "items": [
+    {
+      "color": "red",
+      "title": "It emails without a yes",
+      "what": "The tool builds the schedule, then sends it to the client by itself.",
+      "eli5": "It's like a letter that mails itself while you're still reading it.",
+      "why": "If a number is wrong, the client sees it before you do.",
+      "fix": "It makes a draft and stops. You press send.",
+      "today": {
+        "who": "code",
+        "text": "Code sends it right away."
+      },
+      "after": {
+        "who": "you",
+        "text": "Code makes a draft, and you press send."
+      },
+      "better": "You can fix a draft, but you can't take back an email.",
+      "pick": "Yes, before you use it again.",
+      "answer": "Yes"
+    },
+    {
+      "color": "red",
+      "title": "Growth looks like a drop",
+      "what": "Sales went from $100 to $120, but the schedule shows a drop. A zero last year stops it.",
+      "eli5": "It's like a scale that says you lost weight when you gained it.",
+      "why": "Someone could make a decision from the wrong direction.",
+      "fix": "Flip the sign for sales. Show N/A if only last year is zero. Show 0 if both are zero. Test both.",
+      "today": {
+        "who": "code",
+        "text": "Code shows sales with the sign backward."
+      },
+      "after": {
+        "who": "code",
+        "text": "Code shows growth and handles zero."
+      },
+      "picture": {
+        "today": {
+          "left": {
+            "label": "Last year",
+            "value": "$100"
+          },
+          "sign": "→",
+          "right": {
+            "label": "This year",
+            "value": "$120"
+          },
+          "result": "Down 20%"
+        },
+        "after": {
+          "left": {
+            "label": "Last year",
+            "value": "$100"
+          },
+          "sign": "→",
+          "right": {
+            "label": "This year",
+            "value": "$120"
+          },
+          "result": "Up 20%"
+        }
+      },
+      "better": "Growth shows as growth every time, and nobody has to remember to flip it.",
+      "pick": "Yes, the schedule is wrong without it.",
+      "answer": "Yes"
+    },
+    {
+      "color": "red",
+      "title": "Two different limits",
+      "what": "The tool flags any number that moved a lot. The instructions say \"a lot\" is 10%, but the code uses 5%. Rent went from $1,000 to $1,080, up 8%. The code flags it. The written rule would not.",
+      "eli5": "It's like two speed limit signs on the same road.",
+      "why": "One of them is wrong, and nobody gets told.",
+      "fix": "One limit, written down once.",
+      "today": {
+        "who": "code",
+        "text": "Code uses 5%, and the instructions say 10%."
+      },
+      "after": {
+        "who": "code",
+        "text": "Code uses the one you pick."
+      },
+      "better": "There is only one number to check and change.",
+      "pick": "Use 10%. It's what people are told. Check with whoever owns the limit.",
+      "options": [
+        "Use 10%",
+        "Use 5%",
+        "Ask each time"
+      ],
+      "answer": "Use 5%"
+    },
+    {
+      "color": "yellow",
+      "title": "A blank heading stops it",
+      "what": "A blank heading stops the import with an error.",
+      "eli5": "It's like a folder with no label.",
+      "why": "You need to know which heading is missing.",
+      "fix": "Ask for the missing heading before starting.",
+      "today": {
+        "who": "code",
+        "text": "Code stops at a blank heading."
+      },
+      "after": {
+        "who": "code",
+        "text": "Code asks for the missing heading."
+      },
+      "better": "You know what to fill in.",
+      "pick": "Yes, it's a small change.",
+      "answer": "Later"
+    }
+  ],
+  "end": {
+    "better": "Today the client gets a schedule nobody checked, and growth can look like a drop. After, the numbers point the right way, and nothing goes out until you send it.",
+    "eli5": "It's like a staff person who now hands you the letter, instead of mailing it."
+  }
+}
